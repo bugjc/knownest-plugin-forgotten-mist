@@ -43,26 +43,22 @@ const WORLD_SEED = 'forgotten-mist/mist-realm/v1'
 /** 雾港镇图 id（hub 首图约定：无怪安全区，Canvas 镇专属渲染判定=maps[].town 在场） */
 const TOWN_MAP_ID = 'mist-town'
 
-// ---------------- v3 R2（沉浸做题与 NPC 城）→ v3.7 R8 语义迁移：精英分档种子抽取 ----------------
+// ---------------- v3 R2（沉浸做题与 NPC 城）：雾核怪种子抽取 + 到期题只读 ----------------
 //
-// v3.7 R8 §2.11-1 语义迁移（残卷系统落地）：本函数保留为**精英怪分档种子抽取**
-//（eliteQuiz 字段名兼容保留）——原「雾核怪开雾盾+沉浸做题」野外触发链退役（雾盾/
-// openQuiz 平台侧已拆除），抽取出的怪现为精英技能怪（telegraphed 技能战斗/掉落
-// 蓝保底/90s 刷新/「狂」缀全保留）。学习轴改由残卷道具承载：怪物击杀按概率表掉
-// 残卷（平台侧 scrolls.rollScrollDrop 种子化），背包双击残卷开沉浸做题面板
-//（quizForConcept 取题通道复用）。出现率与到期量挂钩的抽取规则不变（到期概念越多
-// 精英越常见；无到期概念的图不出精英=诚实不假装），种子抽取在本插件侧确定性完成
-//（同 seed+同实体集必同标注，黄金用例 tests/mist-maps.test.js 锁定）：
+// 雾核怪（§2.8-4）：少部分野外怪为「雾核」——攻击时开雾盾并弹出沉浸式做题面板
+//（该概念到期题）。出现率与到期量真实挂钩（到期概念越多雾核越常见；无到期概念的
+// 图不出雾核=诚实不假装），种子抽取在本插件侧确定性完成（同 seed+同实体集必同
+// 标注，黄金用例 tests/mist-maps.test.js 锁定）：
 //   - 每张野外图 totalDue=Σ实体 due；抽取目标=min(⌊totalDue/6⌋, ⌈非 boss 实体数/2⌉)
-//     ——due 越多目标越多（单调不减），至多一半非 boss 实体（精英始终稀有）；
-//   - totalDue≤0 → 0 只（诚实：没有到期量就没有精英）；
+//     ——due 越多目标越多（单调不减），至多一半非 boss 实体（雾核始终稀有）；
+//   - totalDue≤0 → 0 只（诚实：没有到期量就没有雾核）；
 //   - 候选序=fnvUnit(seed+mapId+entityId) 升序（种子洗牌等价的确定性全序），
 //     取前 target 个标 eliteQuiz=true；boss 实体永不参与（薄弱概念=纯战斗试炼）。
 // 沉浸面板题型词汇：与 core/game/town.ts QUIZ_TYPES 同一封闭清单（插件 JS 不可
 // import core TS，两处清单由两侧黄金用例对账锁定）——判分唯一走
 // core/knowledge/question-types.ts gradeResponse（与 QuestionCard 同权威），
 // dictation 需音频播放（零音频资产红线）、short_answer/essay/mixed 为主观自评
-// （客观判分需要客观对错）——都不在列，宁缺勿假。
+// （碎盾判定需客观对错）——都不在列，宁缺勿假。
 
 /** 雾核抽取密度分母：每 6 道到期题 1 只雾核（出现率真实挂钩到期量的系数面） */
 const ELITE_DUE_PER_UNIT = 6
@@ -79,8 +75,7 @@ function fnvUnit(salt) {
 }
 
 /**
- * 精英分档标注（唯一实现，纯函数；R8 前名 markElites=雾核标注，语义迁移见文件头
- * 「v3.7 R8 语义迁移」节）：对分箱产物逐图按「到期量挂钩+种子序」抽取精英怪。
+ * 雾核标注（唯一实现，纯函数）：对分箱产物逐图按「到期量挂钩+种子序」抽取雾核。
  * 同 seed+同实体集必同标注（黄金用例锁定）；town 图无实体天然不出。
  */
 function markElites(maps, seed) {
@@ -329,14 +324,10 @@ async function pageMistRealm() {
         // world 卡（Deck 词汇 v3；v5=页面唯一卡）：v3 R1 游戏优先——宽档世界**无主动进
         // 战斗入口**（遭遇确认卡已移除，战斗因玩家攻击或主动怪仇恨自然发生，平台
         // GameWorldCanvas 承载动作战斗）；encounter 契约不再交付。实体 mastery=概念组
-        // 最弱题掌握度档 0..3（净化概念不出怪）；eliteQuiz=精英怪分档位（R8 §2.11-1
-        // 语义迁移：原「雾核开盾做题」钩子退役，现=精英技能怪/掉落分档/刷新分型驱动，
-        // 字段名兼容保留）。quest=HUD 今日清偿真实读数（与镇读数同源 stats 资产，
-        // 禁假装）。fillHeight=R8 §2.11-5 满高直通（deck-world-fill 链——大屏画布
-        // 占满内容区）。
+        // 最弱题掌握度档 0..3（净化概念不出怪）；eliteQuiz=雾核怪钩子位（R2 消费）。
+        // quest=HUD 今日清偿真实读数（与镇读数同源 stats 资产，禁假装）。
         type: 'world',
         seed: WORLD_SEED,
-        fillHeight: true,
         maps,
         quest: { done: Number(todayAttempts) || 0, due: dueTotal },
       },
@@ -479,8 +470,8 @@ async function lessonQueue() {
 module.exports = {
   id: PLUGIN_ID,
   name: '遗忘之雾',
-  version: '0.7.0',
-  description: '白泽·遗忘之雾（v3.7 R8 机制与界面 §2.11：残卷系统学习道具化——野外雾核开盾做题退役，怪物击杀种子掷点掉残卷（残页/完卷两档，conceptId 标注），背包双击残卷开沉浸做题面板（判分唯一 gradeResponse+recordAttempt 唯一漏斗，答对焚卷得雾晶 8/14 表驱动，答错卷保留可重做零惩罚，无到期题如实提示不消耗）；朝左普攻特效向右 bug 修复（弧光角度 π−θ 真镜像+锚点统一走 facing 镜像纯函数）；右侧可收起功能区（物品停靠模块=纸娃娃+装备卡+属性+背包格分类 Tab，与 I 面板同数据同组件禁双实现，停靠不暂停世界）；M 世界地图+点击自动导航（门户链 BFS+图内折线寻路纯函数+门户步行过图，任何玩家输入即时打断）；大屏满高直通（world 卡 fillHeight 声明+deck-world-fill 链）。载荷 v5+fillHeight+lessonQueue/quizForConcept（残卷/学院取题复用），零新账本零新依赖零资产）。',
+  version: '0.6.1',
+  description: '白泽·遗忘之雾（v3.5 R5 战斗深化与学院经济：精英/Boss telegraphed 技能三招+Boss 三阶段换招、走位躲预警 Miss 奖励硬直；白泽学院教务长第五 NPC——上课=5 题沉浸课业接 recordAttempt 唯一漏斗、评级 F→S 表驱动、每日俸禄/药师折扣/头衔；雾晶经济多源=世界宝箱/装备出售/图鉴里程碑；区域软门槛雾压不锁死。载荷 v5+lessonQueue 课业题源，判分唯一 gradeResponse、作答唯一 recordAttempt 漏斗，零新账本零新依赖）。',
   pageMistRealm,
   pageEncounter,
   startHunt,

@@ -1,7 +1,7 @@
 {
   "id": "forgotten-mist",
   "name": "遗忘之雾",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "白泽·遗忘之雾（v3.5 R5 战斗深化与学院经济：精英/Boss telegraphed 技能三招+Boss 三阶段换招、走位躲预警 Miss 奖励硬直；白泽学院教务长第五 NPC——上课=5 题沉浸课业接 recordAttempt 唯一漏斗、评级 F→S 表驱动、每日俸禄/药师折扣/头衔；雾晶经济多源=世界宝箱/装备出售/图鉴里程碑；区域软门槛雾压不锁死。载荷 v5+lessonQueue 课业题源，判分唯一 gradeResponse、作答唯一 recordAttempt 漏斗，零新账本零新依赖）",
   "entry": "index.js",
   "permissions": [
@@ -36,7 +36,8 @@
     "zh-CN": {
       "forgotten-mist.nav.mist-realm": "遗忘之雾",
       "forgotten-mist.usage": "**能干什么**：把遗忘画成可探索的横版动作世界——SM-2 到期题目化作「雾魉」按概念聚在野外图里（雾团大小=真实到期量），按体量分箱：雾林外围（1~2 题）、雾林深处（3~6 题）、沉书沼泽（7 题及以上），空箱不生成；末图最右驻留「遗忘之主」（你最薄弱的概念）。少部分野外怪按种子抽取为「雾核」（头顶紫雾光晕+名牌缀「雾核」）——**到期越多雾核越常见，世界在提醒你复习**；攻击雾核怪会开雾盾并弹出沉浸式做题面板（游戏内雾纹卷轴，世界暂停、永不跳出游戏），题目=该概念的真实到期题：答对=盾碎裂+巨额伤害净化（经验按精英/BOSS 档），答错=盾加固+怪回血+「雾魉遁去」（零惩罚，可绕开可硬杀）。雾港镇是安全区，四 NPC 各司其职：白泽长老（每日委托：讨伐 8 只+清偿 5 题，双目标达成领奖一次：经验+雾晶+蓝装）、药师（雾晶购买回血药，背包点击或 Q 键使用）、传送师（已发现地图快速传送）、图鉴官（雾魉图鉴=净化收藏格）。\n\n**怎么用**：侧边栏「遗忘之雾」进入雾港镇 → 点击世界画布，A / D 行走 · 空格 跳跃 · J 普攻 · K 灵息（Lv2 范围重击）· L 雾波（Lv5 AOE）· U 疾风连斩（Lv8 三段）· I 背包 · C 角色 · 走近 NPC 按 E 交谈 · Q 喝药 → 走入门户过图（每次过图有进图横幅）→ 打怪掉雾晶与装备（走近自动拾取，I 开背包点击穿戴）→ 攻击雾核怪触发沉浸做题（作答经 recordAttempt 漏斗真实推进 SM-2 记忆调度，雾随复习退去）→ 净化（精通）的雾魉变成亮色友好形态。右上小地图与委托追踪随时显示你在哪张图、今日进度；窄窗口自动降级为雾魉名录列表+遭遇卡。\n\n**说明**：雾量=真实到期量，不做虚假稀缺；做题判分唯一走平台判分器（与做题面板同权威）、作答唯一走 recordAttempt 漏斗（SM-2 真实推进，零新账本）；2D 运行时归平台（world 卡只交分箱数据，布局与雾核抽取种子确定性可重放），零新依赖零图片音频资产；数据全部来自练习（quiz-maker）题目与统计资产，本插件零自建调度/记账/统计。",
-      "forgotten-mist.display-name": "遗忘之雾"
+      "forgotten-mist.display-name": "遗忘之雾",
+      "白泽·遗忘之雾（v3.5 R5 战斗深化与学院经济：精英/Boss telegraphed 技能三招+Boss 三阶段换招、走位躲预警 Miss 奖励硬直；白泽学院教务长第五 NPC——上课=5 题沉浸课业接 recordAttempt 唯一漏斗、评级 F→S 表驱动、每日俸禄/药师折扣/头衔；雾晶经济多源=世界宝箱/装备出售/图鉴里程碑；区域软门槛雾压不锁死。载荷 v5+lessonQueue 课业题源，判分唯一 gradeResponse、作答唯一 recordAttempt 漏斗，零新账本零新依赖）": "白泽·遗忘之雾（v3.5 R5 战斗深化与学院经济：精英/Boss telegraphed 技能三招+Boss 三阶段换招、走位躲预警 Miss 奖励硬直；白泽学院教务长第五 NPC——上课=5 题沉浸课业接 recordAttempt 唯一漏斗、评级 F→S 表驱动、每日俸禄/药师折扣/头衔；雾晶经济多源=世界宝箱/装备出售/图鉴里程碑；区域软门槛雾压不锁死。载荷 v5+lessonQueue 课业题源，判分唯一 gradeResponse、作答唯一 recordAttempt 漏斗，零新账本零新依赖）"
     },
     "en-US": {
       "forgotten-mist.nav.mist-realm": "Forgotten Mist",
@@ -58,7 +59,8 @@
       "雾林外围": "Mist Forest Outskirts",
       "雾林深处": "Deep Mist Forest",
       "沉书沼泽": "Sunken Book Marsh",
-      "白泽长老": "Elder Baize"
+      "白泽长老": "Elder Baize",
+      "白泽·遗忘之雾（v3.5 R5 战斗深化与学院经济：精英/Boss telegraphed 技能三招+Boss 三阶段换招、走位躲预警 Miss 奖励硬直；白泽学院教务长第五 NPC——上课=5 题沉浸课业接 recordAttempt 唯一漏斗、评级 F→S 表驱动、每日俸禄/药师折扣/头衔；雾晶经济多源=世界宝箱/装备出售/图鉴里程碑；区域软门槛雾压不锁死。载荷 v5+lessonQueue 课业题源，判分唯一 gradeResponse、作答唯一 recordAttempt 漏斗，零新账本零新依赖）": "Baize: Forgotten Mist (v3.5 R5 combat deepening & academy economy: elite/Boss telegraphed three-move skills + Boss three-phase rotation, dodge-warning Miss reward windows; the Academy Provost as fifth NPC — a class of 5 immersive questions feeds the single recordAttempt funnel, table-driven F→S grades, daily stipend / apothecary discount / titles; mist-crystal economy from world chests / equipment sales / codex milestones; regional soft-gate mist pressure never hard-locks. Payload v5 + lessonQueue question source, grading solely via gradeResponse, attempts solely via the recordAttempt funnel — zero new ledgers, zero new dependencies)."
     }
   },
   "category": "复习记忆",
